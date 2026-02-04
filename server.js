@@ -6,10 +6,20 @@ import {connectDB} from './config/db.js'
 dotenv.config();
 const app=express();
 
-app.use(cors());
+//all origins to prevent CORS issues
+app.use(cors({
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials: true
+}));
+
 const PORT=process.env.PORT || 3000;
 
 app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.json({ message: "Backend is running successfully" });
+});
 
 app.use("/",authRoutes)
 
